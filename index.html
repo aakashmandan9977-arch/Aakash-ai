@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aakash AI</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101019;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 20px;
+  background: #191927;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333344;
+}
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a88aff;
+}
+.menu {
+  padding: 10px;
+  font-size: 22px;
+}
+.welcome {
+  text-align: center;
+  padding: 35px 15px 20px;
+}
+.welcome h1 {
+  font-size: 27px;
+}
+.welcome p {
+  color: #aaa;
+}
+.characters {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 15px;
+}
+.character {
+  min-width: 125px;
+  padding: 18px 10px;
+  text-align: center;
+  background: #202032;
+  border: 1px solid #39394e;
+  border-radius: 15px;
+  cursor: pointer;
+}
+.character.selected {
+  border: 2px solid #a88aff;
+}
+.avatar {
+  font-size: 35px;
+}
+.character p {
+  color: #aaa;
+  font-size: 12px;
+}
+.chat {
+  margin: 15px;
+  padding: 15px;
+  height: 300px;
+  overflow-y: auto;
+  background: #191927;
+  border-radius: 15px;
+}
+.message {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  max-width: 85%;
+  line-height: 1.5;
+}
+.bot {
+  background: #29263e;
+}
+.user {
+  background: #704cc0;
+  margin-left: auto;
+}
+.input-area {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #444;
+  background: #202032;
+  color: white;
+  font-size: 15px;
+}
+button {
+  border: none;
+  background: #9870ed;
+  color: white;
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-size: 16px;
+  cursor: pointer;
+}
+footer {
+  text-align: center;
+  padding: 15px;
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✨ Aakash AI</div>
+  <div class="menu">☰</div>
+</header>
+
+<section class="welcome">
+  <h1>Welcome to Aakash AI 💜</h1>
+  <p>Choose a character and start your story.</p>
+</section>
+
+<section class="characters">
+  <div class="character selected" onclick="choose(this,'Maya')">
+    <div class="avatar">👩🏻</div>
+    <b>Maya</b>
+    <p>Friendly girl</p>
+  </div>
+  <div class="character" onclick="choose(this,'Arjun')">
+    <div class="avatar">🧑🏻</div>
+    <b>Arjun</b>
+    <p>Best friend</p>
+  </div>
+  <div class="character" onclick="choose(this,'Alex')">
+    <div class="avatar">🧑🏽</div>
+    <b>Alex</b>
+    <p>Adventure buddy</p>
+  </div>
+</section>
+
+<div class="chat" id="chat">
+  <div class="message bot">
+    Hello! 👋 Welcome to Aakash AI.
+    Choose a character and let's start talking!
+  </div>
+</div>
+
+<div class="input-area">
+  <input id="message" placeholder="Type your message..." />
+  <button onclick="sendMessage()">➤</button>
+</div>
+
+<footer>
+  Aakash AI • Your imagination, your story 💜
+</footer>
+
+<script>
+let character = "Maya";
+
+function choose(element, name) {
+  character = name;
+  document.querySelectorAll(".character")
+    .forEach(c => c.classList.remove("selected"));
+  element.classList.add("selected");
+
+  document.getElementById("chat").innerHTML =
+    '<div class="message bot">Hi! I am ' +
+    name + '. 😊 Let us start our story!</div>';
+}
+
+function sendMessage() {
+  let input = document.getElementById("message");
+  let msg = input.value.trim();
+
+  if (!msg) return;
+
+  let chat = document.getElementById("chat");
+
+  let user = document.createElement("div");
+  user.className = "message user";
+  user.textContent = msg;
+  chat.appendChild(user);
+
+  let reply = document.createElement("div");
+  reply.className = "message bot";
+  reply.textContent = "Hello! I am " + character +
+    ". This is a demo reply. Real AI connection will be added later.";
+  chat.appendChild(reply);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
