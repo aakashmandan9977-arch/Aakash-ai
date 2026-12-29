@@ -6,204 +6,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aakash AI</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: #101019;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-header {
-  padding: 20px;
-  background: #191927;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #333344;
-}
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #a88aff;
-}
-.menu {
-  padding: 10px;
-  font-size: 22px;
-}
-.welcome {
-  text-align: center;
-  padding: 35px 15px 20px;
-}
-.welcome h1 {
-  font-size: 27px;
-}
-.welcome p {
-  color: #aaa;
-}
-.characters {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding: 15px;
-}
-.character {
-  min-width: 125px;
-  padding: 18px 10px;
-  text-align: center;
-  background: #202032;
-  border: 1px solid #39394e;
-  border-radius: 15px;
-  cursor: pointer;
-}
-.character.selected {
-  border: 2px solid #a88aff;
-}
-.avatar {
-  font-size: 35px;
-}
-.character p {
-  color: #aaa;
-  font-size: 12px;
-}
-.chat {
-  margin: 15px;
-  padding: 15px;
-  height: 300px;
-  overflow-y: auto;
-  background: #191927;
-  border-radius: 15px;
-}
-.message {
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 12px;
-  max-width: 85%;
-  line-height: 1.5;
-}
-.bot {
-  background: #29263e;
-}
-.user {
-  background: #704cc0;
-  margin-left: auto;
-}
-.input-area {
-  display: flex;
-  gap: 8px;
-  padding: 12px;
-}
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  border-radius: 12px;
-  border: 1px solid #444;
-  background: #202032;
-  color: white;
-  font-size: 15px;
-}
-button {
-  border: none;
-  background: #9870ed;
-  color: white;
-  border-radius: 12px;
-  padding: 12px 17px;
-  font-size: 16px;
-  cursor: pointer;
-}
-footer {
-  text-align: center;
-  padding: 15px;
-  color: #777;
-  font-size: 12px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#100d1b;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#191328;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #35264c}
+.logo{font-size:25px;font-weight:bold;color:#c69aff}
+.logo span{color:white}
+.top{color:#c69aff;font-size:23px}
+.hero{padding:27px 18px;background:linear-gradient(140deg,#342052,#171125)}
+.hero h1{font-size:27px;margin:0 0 10px}
+.hero p{color:#d1c5df;font-size:14px}
+.search{margin:18px;padding:14px;background:#211a30;border:1px solid #49345e;border-radius:13px}
+.search input{width:100%;background:none;border:none;outline:none;color:white;font-size:15px}
+.tabs{display:flex;gap:10px;padding:0 15px;overflow:auto}
+.tabs button{background:#211a30;color:#cbb9e5;border:1px solid #49345e;padding:11px 18px;border-radius:22px;white-space:nowrap}
+.tabs button.active{background:#a56be6;color:white}
+.heading{padding:20px 17px 5px;font-size:19px;font-weight:bold}
+.sub{padding:0 17px;color:#9586a9;font-size:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:17px}
+.card{background:#211a30;border:1px solid #3c2d50;border-radius:17px;overflow:hidden;position:relative}
+.avatar{height:135px;display:flex;align-items:center;justify-content:center;font-size:75px;background:linear-gradient(145deg,#56346c,#21172f)}
+.info{padding:12px}
+.info h3{margin:0 0 6px;font-size:16px}
+.info p{margin:0 0 12px;color:#ad9fba;font-size:12px}
+.tag{font-size:10px;color:#d7a9ff;background:#39244d;padding:5px 8px;border-radius:20px}
+.start{margin-top:12px;width:100%;padding:10px;border:0;border-radius:10px;background:#9b64df;color:white;font-weight:bold}
+.heart{position:absolute;right:9px;top:9px;background:#211a30dd;border-radius:50%;padding:8px;font-size:17px}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#191328;border-top:1px solid #382849;padding:12px 0 17px}
+nav button{background:none;border:0;color:#bbaacb;font-size:12px}
+nav button.active{color:#ce9cff}
+.page{padding-bottom:85px}
+.chatbox{display:none;padding:15px}
+.chathead{display:flex;align-items:center;gap:12px;padding:15px;background:#211a30;border-radius:15px}
+.chatavatar{font-size:40px}
+.messages{height:55vh;overflow:auto;padding:15px 0}
+.msg{padding:12px 14px;margin:10px 0;border-radius:15px;max-width:85%;line-height:1.5;font-size:14px}
+.bot{background:#302440}
+.mine{background:#8050b8;margin-left:auto}
+.send{display:flex;gap:8px}
+.send input{flex:1;min-width:0;background:#211a30;border:1px solid #49345e;border-radius:12px;padding:14px;color:white}
+.send button{background:#a56be6;border:0;border-radius:12px;color:white;padding:12px 17px}
+.empty{text-align:center;color:#aa9ab8;padding:35px}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">✨ Aakash AI</div>
-  <div class="menu">☰</div>
+ <div class="logo">✦ Aakash <span>AI</span></div>
+ <div class="top">♡</div>
 </header>
 
-<section class="welcome">
-  <h1>Welcome to Aakash AI 💜</h1>
-  <p>Choose a character and start your story.</p>
-</section>
+<div class="page" id="home">
+ <section class="hero">
+  <h1>Discover your AI World ✨</h1>
+  <p>Meet characters, create stories and enjoy your own world.</p>
+ </section>
 
-<section class="characters">
-  <div class="character selected" onclick="choose(this,'Maya')">
-    <div class="avatar">👩🏻</div>
-    <b>Maya</b>
-    <p>Friendly girl</p>
-  </div>
-  <div class="character" onclick="choose(this,'Arjun')">
-    <div class="avatar">🧑🏻</div>
-    <b>Arjun</b>
-    <p>Best friend</p>
-  </div>
-  <div class="character" onclick="choose(this,'Alex')">
-    <div class="avatar">🧑🏽</div>
-    <b>Alex</b>
-    <p>Adventure buddy</p>
-  </div>
-</section>
+ <div class="search">
+  <input id="search" placeholder="🔍 Search characters..." oninput="render()">
+ </div>
 
-<div class="chat" id="chat">
-  <div class="message bot">
-    Hello! 👋 Welcome to Aakash AI.
-    Choose a character and let's start talking!
-  </div>
+ <div class="tabs">
+  <button class="active" onclick="filter('All',this)">All</button>
+  <button onclick="filter('Girls',this)">Girls</button>
+  <button onclick="filter('Boys',this)">Boys</button>
+  <button onclick="filter('Fantasy',this)">Fantasy</button>
+  <button onclick="filter('Romance',this)">Romance</button>
+  <button onclick="showFavorites()">♥ Favorites</button>
+ </div>
+
+ <div class="heading" id="sectionTitle">Popular Characters</div>
+ <div class="sub">Choose someone and start your story</div>
+ <div class="cards" id="cards"></div>
 </div>
 
-<div class="input-area">
-  <input id="message" placeholder="Type your message..." />
-  <button onclick="sendMessage()">➤</button>
+<div class="chatbox" id="chatbox">
+ <div class="chathead">
+  <button onclick="back()" style="background:none;color:white;border:0;font-size:22px">←</button>
+  <div class="chatavatar" id="chatavatar">👩🏻</div>
+  <div><b id="chatname">Maya</b><p style="margin:5px 0;color:#bd9bdc;font-size:12px">✦ AI Character</p></div>
+ </div>
+ <div class="messages" id="messages"></div>
+ <div class="send">
+  <input id="msg" placeholder="Write your message..." onkeydown="if(event.key==='Enter')send()">
+  <button onclick="send()">➤</button>
+ </div>
 </div>
 
-<footer>
-  Aakash AI • Your imagination, your story 💜
-</footer>
+<nav>
+ <button class="active" onclick="back()">⌂<br>Home</button>
+ <button onclick="showFavorites()">♡<br>Favorites</button>
+ <button onclick="alert('More features coming soon!')">✧<br>Explore</button>
+ <button onclick="alert('Profile coming soon!')">♙<br>Profile</button>
+</nav>
 
 <script>
-let character = "Maya";
-
-function choose(element, name) {
-  character = name;
-  document.querySelectorAll(".character")
-    .forEach(c => c.classList.remove("selected"));
-  element.classList.add("selected");
-
-  document.getElementById("chat").innerHTML =
-    '<div class="message bot">Hi! I am ' +
-    name + '. 😊 Let us start our story!</div>';
+const people=[
+{name:'Maya',emoji:'👩🏻',type:'Girls',tag:'Friendly',desc:'Your sweet and caring friend'},
+{name:'Aria',emoji:'👩🏼',type:'Girls',tag:'Romance',desc:'A charming romantic companion'},
+{name:'Sophia',emoji:'👩🏽',type:'Girls',tag:'Fantasy',desc:'A magical fantasy princess'},
+{name:'Emma',emoji:'👩🏻‍🦰',type:'Girls',tag:'Adventure',desc:'Ready for exciting adventures'},
+{name:'Arjun',emoji:'🧑🏻',type:'Boys',tag:'Friendship',desc:'Your loyal best friend'},
+{name:'Alex',emoji:'🧑🏽',type:'Boys',tag:'Fantasy',desc:'A mysterious fantasy hero'},
+{name:'Ryan',emoji:'👨🏻',type:'Boys',tag:'Romance',desc:'A charming story companion'},
+{name:'Leo',emoji:'🧑🏼',type:'Boys',tag:'Adventure',desc:'Your adventure partner'}
+];
+let category='All',favorites=[],current=null;
+function render(list=people){
+ const q=document.getElementById('search').value.toLowerCase();
+ const data=list.filter(p=>(category==='All'||category==='Favorites'||p.type===category||p.tag===category)&&p.name.toLowerCase().includes(q));
+ document.getElementById('cards').innerHTML=data.length?data.map(p=>`
+ <div class="card">
+ <div class="heart" onclick="favorite('${p.name}')">${favorites.includes(p.name)?'❤️':'♡'}</div>
+ <div class="avatar">${p.emoji}</div>
+ <div class="info"><h3>${p.name}</h3>
+ <p>${p.desc}</p><span class="tag">${p.tag}</span>
+ <button class="start" onclick="openChat('${p.name}')">Start Chat →</button>
+ </div></div>`).join(''):'<div class="empty">No characters found</div>';
 }
-
-function sendMessage() {
-  let input = document.getElementById("message");
-  let msg = input.value.trim();
-
-  if (!msg) return;
-
-  let chat = document.getElementById("chat");
-
-  let user = document.createElement("div");
-  user.className = "message user";
-  user.textContent = msg;
-  chat.appendChild(user);
-
-  let reply = document.createElement("div");
-  reply.className = "message bot";
-  reply.textContent = "Hello! I am " + character +
-    ". This is a demo reply. Real AI connection will be added later.";
-  chat.appendChild(reply);
-
-  input.value = "";
-  chat.scrollTop = chat.scrollHeight;
+function filter(c,b){category=c;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('sectionTitle').textContent=c==='All'?'Popular Characters':c+' Characters';render()}
+function favorite(n){favorites.includes(n)?favorites=favorites.filter(x=>x!==n):favorites.push(n);render(category==='Favorites'?people:undefined)}
+function showFavorites(){category='Favorites';document.getElementById('sectionTitle').textContent='Your Favorites';render()}
+function openChat(n){
+ current=people.find(p=>p.name===n);
+ document.getElementById('home').style.display='none';
+ document.getElementById('chatbox').style.display='block';
+ document.getElementById('chatname').textContent=n;
+ document.getElementById('chatavatar').textContent=current.emoji;
+ document.getElementById('messages').innerHTML=`<div class="msg bot">Hi! I'm ${n} 😊 Welcome to our story. What would you like to talk about?</div>`;
 }
+function back(){document.getElementById('chatbox').style.display='none';document.getElementById('home').style.display='block'}
+function send(){
+ const input=document.getElementById('msg'),v=input.value.trim();if(!v)return;
+ const box=document.getElementById('messages');
+ const m=document.createElement('div');m.className='msg mine';m.textContent=v;box.appendChild(m);
+ const r=document.createElement('div');r.className='msg bot';r.textContent='That sounds interesting! Tell me more. 😊 (Demo reply — connect an AI service for real AI conversations.)';box.appendChild(r);
+ input.value='';box.scrollTop=box.scrollHeight;
+}
+render();
 </script>
-
 </body>
 </html>
